@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><style>html,body{margin:0;background:#e8edf3}canvas{display:block}</style></head>
+<body><canvas id="c"></canvas>
+<script src="../js/util.js"></script>
+<script src="../js/animals-art.js"></script>
+<script>
+const B = window.B14, A = B.ART;
+const cv = document.getElementById('c'); cv.width = 1600; cv.height = 1000;
+const g = cv.getContext('2d');
+g.fillStyle = '#eef2f7'; g.fillRect(0,0,1600,1000);
+const t0 = performance.now();
+const D = (s, x, y, k) => { g.save(); g.translate(x, y); g.scale(k, k); B.drawSprite(g, s); g.restore(); };
+function legsLine(x,y,k,pts,col,len){ g.strokeStyle=col; g.lineWidth=0.35*k; g.lineCap='round'; for(const p of pts){ g.beginPath(); g.moveTo(x+p[0]*k,y+p[1]*k); g.lineTo(x+(p[0]+0.4)*k,y); g.lineTo(x+(p[0]+1.4)*k,y); g.stroke(); } }
+// sparrow
+const sp = A.sparrow(24); let k = 16;
+legsLine(160, 260, k, sp.legs, sp.legCol);
+D(sp.tail,160,260,k); D(sp.body,160,260,k); D(sp.wing,160,260,k); D(sp.head,160,260,k);
+D(sp.spread, 420, 260, k);
+// enaga
+const en = A.enaga(30); k = 20;
+D(en.tail, 640, 260, k); D(en.body,640,260,k); D(en.wing,640,260,k);
+// squirrel
+const sq = A.squirrel(16); k = 11;
+let x = 960, y = 400;
+D(sq.tail,x,y,k); D(sq.body,x,y,k); D(sq.haunch,x,y,k); D(sq.foot,x,y,k); D(sq.hands,x,y,k); D(sq.ear,x,y,k); D(sq.head,x,y,k);
+x = 1300; y = 300;
+D(sq.runTail,x,y,k); D(sq.run,x,y,k); D(sq.runHead,x,y,k);
+// hare
+const ha = A.hare(10); k = 8;
+x = 220; y = 760;
+D(ha.ear2,x,y,k); D(ha.body,x,y,k); D(ha.head,x,y,k); D(ha.ear,x,y,k);
+x = 520; y = 760;
+D(ha.hop,x,y,k); 
+// fox
+const fx = A.fox(6); k = 4.2;
+x = 950; y = 960;
+D(fx.tail,x,y,k); D(fx.body,x,y,k); D(fx.ear2,x,y,k); D(fx.head,x,y,k); D(fx.ear,x,y,k);
+x = 1380; y = 960;
+D(fx.lie,x,y,k); D(fx.lieTail,x,y,k);
+g.save(); g.translate(x,y); g.scale(k,k); g.translate(-12,22); D(fx.ear2,0,0,1); D(fx.head,0,0,1); D(fx.ear,0,0,1); g.restore();
+console.log('ms', (performance.now()-t0).toFixed(0));
+document.title='done';
+</script></body></html>
