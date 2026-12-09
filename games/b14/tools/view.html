@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><style>html,body{margin:0;background:#888}canvas{display:block}</style></head>
+<body><canvas id="c"></canvas>
+<script src="../js/util.js"></script>
+<script src="../js/scene.js"></script>
+<script src="../js/scene-back.js"></script>
+<script src="../js/scene-obj.js"></script>
+<script src="../js/scene-tree.js"></script>
+<script src="../js/mitten.js"></script>
+<script>
+const B = window.B14;
+const q = new URLSearchParams(location.search);
+const c = +(q.get('c')||0);
+const cv = document.getElementById('c');
+const W = innerWidth, H = innerHeight;
+cv.width = W; cv.height = H;
+const g = cv.getContext('2d');
+const s = Math.max(W/1600, H/1000);
+const vx0 = 800 - W/2/s, vy0 = 500 - H/2/s;
+g.setTransform(s,0,0,s,-vx0*s,-vy0*s);
+const t0 = performance.now();
+const sky = g.createLinearGradient(0,0,0,450);
+sky.addColorStop(0,'#aab4c0'); sky.addColorStop(1,'#d4dae2');
+g.fillStyle = sky; g.fillRect(-300,-600,2200,1100);
+const info = {x0: vx0, x1: vx0+W/s, y0: vy0, y1: vy0+H/s, res: 3};
+B.drawBack(g, c, info);
+const t1 = performance.now();
+B.drawObj(g, c);
+const t2 = performance.now();
+B.drawTree(g, c);
+const m = B.makeMitten(3); const mp = B.mittenPos(); g.save(); g.translate(mp.x, mp.y); B.drawSprite(g, m); g.restore();
+const t3 = performance.now();
+console.log('times', (t1-t0).toFixed(0), (t2-t1).toFixed(0), (t3-t2).toFixed(0));
+document.title = 'done';
+</script></body></html>
